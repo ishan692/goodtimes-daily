@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoodTimes Daily</title>
+    <meta
+      name="description"
+      content="A scrollable, newspaper-inspired page of uplifting and interesting events that happened on April 15."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Pirata+One&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain"></div>
+    <main class="paper">
+      <header class="hero">
+        <p id="edition-tag" class="edition-tag">Special Issue</p>
+        <div class="hero-rule"></div>
+        <h1>GoodTimes Daily</h1>
+        <p id="hero-kicker" class="hero-kicker">
+          A newspaper-style wall of uplifting, curious, and genuinely worth-reading
+          events tied to the current date, sorted from the earliest year downward.
+        </p>
+        <div class="hero-meta">
+          <div>
+            <span class="meta-label">Edition</span>
+            <strong id="hero-date">On This Day</strong>
+          </div>
+          <div>
+            <span class="meta-label">Sorting</span>
+            <strong>Earliest -> newer</strong>
+          </div>
+          <div>
+            <span class="meta-label">Default Lens</span>
+            <strong id="edition-status">Interesting stories only</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="control-bar" aria-label="Filters">
+        <div class="control-group">
+          <span class="control-label">View</span>
+          <button class="filter-chip active" data-filter="interesting">
+            Interesting only
+          </button>
+          <button class="filter-chip" data-filter="all">Show all</button>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Theme</span>
+          <button class="tag-chip active" data-tag="all">All desks</button>
+          <button class="tag-chip" data-tag="culture">Culture</button>
+          <button class="tag-chip" data-tag="justice">Justice</button>
+          <button class="tag-chip" data-tag="science">Science</button>
+          <button class="tag-chip" data-tag="planet">Planet</button>
+        </div>
+      </section>
+
+      <section class="front-page">
+        <aside class="front-sidebar">
+          <div class="sidebar-card">
+            <p class="sidebar-label">Date Lens</p>
+            <h2>Why this format works</h2>
+            <p id="date-lens-copy">
+              Instead of chasing unstable live headlines for a date that may not be
+              fully reported yet, this edition spotlights positive moments from
+              history for the current month and day, curated across regions rather
+              than centered on one country.
+            </p>
+          </div>
+          <div class="sidebar-card">
+            <p class="sidebar-label">Curated Signal</p>
+            <h2>Interesting filter</h2>
+            <p>
+              Stories marked "interesting" have stronger cultural impact, visual
+              surprise, or bigger human meaning, and show first by default.
+            </p>
+          </div>
+          <div class="sidebar-card source-card">
+            <p class="sidebar-label">Sources</p>
+            <ul id="source-list"></ul>
+          </div>
+          <div id="archive-fallback-note" class="sidebar-card fallback-note" hidden>
+            <p class="sidebar-label">Archive Note</p>
+            <h2>Fallback edition</h2>
+            <p>
+              The site will switch dates automatically. If a given day has not been
+              curated yet, it falls back to the latest archive available in the
+              front-end dataset.
+            </p>
+          </div>
+        </aside>
+
+        <section class="story-rail">
+          <div class="rail-header">
+            <p class="rail-label">Chronology Desk</p>
+            <h2 id="rail-title">Uplift Timeline</h2>
+            <p id="results-copy" class="results-copy"></p>
+          </div>
+          <div id="story-list" class="story-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="story-template">
+      <article class="story-card">
+        <div class="story-year-block">
+          <p class="story-year"></p>
+          <span class="story-badge"></span>
+        </div>
+        <figure class="story-media">
+          <img class="story-image" />
+          <figcaption class="story-credit"></figcaption>
+        </figure>
+        <div class="story-body">
+          <div class="story-topline">
+            <p class="story-desk"></p>
+            <p class="story-interest"></p>
+          </div>
+          <h3 class="story-title"></h3>
+          <p class="story-summary"></p>
+          <div class="story-footer">
+            <p class="story-why"></p>
+            <a class="story-link" target="_blank" rel="noreferrer">Read source</a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
